@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaSphere Space | Commercial Orbital & Lunar Voyages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Dynamic Animated Background Canvas -->
+  <canvas id="bgCanvas" class="bg-canvas"></canvas>
+  <div class="stars-bg"></div>
+
+  <!-- Navbar -->
+  <header class="header">
+    <div class="container nav-box">
+      <a href="#" class="brand">
+        <i class="fa-solid fa-shuttle-space"></i> NOVA<span>SPHERE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#booking">Mission Booking</a></li>
+        <li><a href="#spacecraft">Vessel Fleet</a></li>
+        <li><a href="#safety">Safety Matrix</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#booking" class="btn btn-space">Reserve Seat</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="cosmic-tag"><i class="fa-solid fa-satellite"></i> EXPEDITION 2026/27 TICKETS OPEN</div>
+      <h1>Leave Gravity Behind. <span>Inhabit The Stars.</span></h1>
+      <p>Luxury commercial spaceflight to Low Earth Orbit, Lunar Gateway Habitat, and deep orbital retreats with artificial gravity suites.</p>
+
+      <div class="telemetry-bar">
+        <div class="tel-item">
+          <span class="num">410<small>KM</small></span>
+          <span class="label">ORBITAL APOGEE</span>
+        </div>
+        <div class="tel-item">
+          <span class="num">27,600<small>KM/H</small></span>
+          <span class="label">VELOCITY (MACH 25)</span>
+        </div>
+        <div class="tel-item">
+          <span class="num">90<small>MIN</small></span>
+          <span class="label">FULL EARTH ORBIT</span>
+        </div>
+        <div class="tel-item">
+          <span class="num">100%</span>
+          <span class="label">MISSION SAFETY SLA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations -->
+  <section class="destinations" id="destinations">
+    <div class="container">
+      <div class="sec-title">
+        <span class="badge">OFF-WORLD DESTINATIONS</span>
+        <h2>Curated Celestial Itineraries</h2>
+      </div>
+
+      <div class="dest-grid">
+        <div class="dest-card active" data-dest="leo" data-price="250000">
+          <div class="dest-icon"><i class="fa-solid fa-earth-americas"></i></div>
+          <h3>LEO Orbital Sanctuary</h3>
+          <p class="dest-meta">3-Day Sub-Orbital Cruise • 410km Altitude</p>
+          <p>Witness 16 sunrises a day with luxury zero-G dining and private observation domes overlooking the aurora borealis.</p>
+          <div class="dest-price">From $250,000 / seat</div>
+        </div>
+
+        <div class="dest-card" data-dest="luna" data-price="1200000">
+          <div class="dest-icon"><i class="fa-solid fa-moon"></i></div>
+          <h3>Lunar Base Alpha-7</h3>
+          <p class="dest-meta">7-Day Trans-Lunar Voyage • Shackleton Crater</p>
+          <p>Touch down on the lunar south pole. Walk on the ancient regolith with high-mobility pressurized exopacks.</p>
+          <div class="dest-price">From $1,200,000 / seat</div>
+        </div>
+
+        <div class="dest-card" data-dest="gateway" data-price="750000">
+          <div class="dest-icon"><i class="fa-solid fa-ring"></i></div>
+          <h3>Artemis Ring Habitat</h3>
+          <p class="dest-meta">5-Day Centrifugal Station • 0.5G Gravity</p>
+          <p>The ultimate synthesis of cosmic immersion and Earth-like comfort. Enjoy centrifugally generated luxury suites.</p>
+          <div class="dest-price">From $750,000 / seat</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Mission Booking Calculator -->
+  <section class="booking-section" id="booking">
+    <div class="container">
+      <div class="sec-title">
+        <span class="badge">EXPEDITION MANIFEST</span>
+        <h2>Configure Your Spaceflight</h2>
+      </div>
+
+      <div class="booking-box">
+        <div class="book-inputs">
+          <div class="form-row">
+            <label>Selected Destination</label>
+            <select id="missionSelect">
+              <option value="250000">LEO Orbital Sanctuary ($250,000)</option>
+              <option value="1200000">Lunar Base Alpha-7 ($1,200,000)</option>
+              <option value="750000">Artemis Ring Habitat ($750,000)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label>Cabin Class</label>
+            <div class="class-picker" id="classPicker">
+              <button class="class-btn active" data-mult="1.0">Standard Zero-G</button>
+              <button class="class-btn" data-mult="1.4">Panoramic Observation Pod (+40%)</button>
+              <button class="class-btn" data-mult="2.2">Commander Royal Suite (+120%)</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Number of Astronauts</label>
+            <div class="passenger-stepper">
+              <button id="minusPax">-</button>
+              <span id="paxCount">1</span>
+              <button id="plusPax">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-summary">
+          <h3>Voyage Summary</h3>
+          <div class="sum-row"><span>Base Flight:</span><span id="sumBase">$250,000</span></div>
+          <div class="sum-row"><span>Astronauts:</span><span id="sumPax">1 Guest</span></div>
+          <div class="sum-row"><span>Spaceflight Insurance:</span><span class="cyan-text">Included</span></div>
+          <div class="sum-row"><span>Pre-Flight Cosmonaut Training:</span><span class="cyan-text">Complimentary</span></div>
+          
+          <div class="total-row">
+            <span>Estimated Total:</span>
+            <span class="total-amount" id="finalTotal">$250,000</span>
+          </div>
+
+          <button class="btn btn-space btn-block" onclick="alert('Mission Dossier initialized! Pre-launch flight medical screening scheduled.');"><i class="fa-solid fa-rocket"></i> Request Launch Clearance</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="brand"><i class="fa-solid fa-shuttle-space"></i> NOVA<span>SPHERE</span></div>
+      <p>© 2026 NovaSphere Space Technologies Corp. Licensed under FAA AST Commercial Space Operations.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
